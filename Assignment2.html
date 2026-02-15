@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Assignment 2</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+        }
+
+        h1 {
+            text-align: center;
+            color: #222;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .output {
+            background: #f9f9f9;
+            padding: 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            border-left: 5px solid #4CAF50;
+            min-height: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .output:hover {
+            background: #e8f5e9;
+            box-shadow: 0 0 10px #4CAF50;
+        }
+
+       
+    </style>
+</head>
+
+<body>
+
+    <h1>JavaScript Assignment 2</h1>
+
+    <div class="section">
+        <h2>1. Even Numbers from 1 to 100</h2>
+        <div class="output" id="output1"></div>
+    </div>
+
+    <div class="section">
+        <h2>2. Calculator using Switch</h2>
+        <div class="output" id="output2"></div>
+    </div>
+
+    <div class="section">
+        <h2>3. Find Tax</h2>
+        <div class="output" id="output3"></div>
+    </div>
+
+    <div class="section">
+        <h2>4. Sum of Products of Corresponding Digits</h2>
+        <div class="output" id="output4"></div>
+    </div>
+
+    <script>
+        // 1. Even Numbers
+        function showEvenNumbers() {
+            let result = "";
+            for (let i = 2; i <= 100; i += 2) {
+                result += i + " ";
+            }
+            document.getElementById("output1").innerText = result;
+        }
+
+        // 2. Calculator
+        function calculate(num1, num2, operator) {
+            switch (operator) {
+                case "+": return num1 + num2;
+                case "-": return num1 - num2;
+                case "*": return num1 * num2;
+                case "/": return num2 !== 0 ? num1 / num2 : "Cannot divide by zero";
+                default: return "Invalid operator";
+            }
+        }
+
+        function showCalculation() {
+            let result = calculate(15, 5, "+");
+            document.getElementById("output2").innerText = "Result: " + result;
+        }
+
+        // 3. Tax
+        function findTax(salary) {
+            let tax = 0;
+            switch (true) {
+                case (salary > 0 && salary <= 500000):
+                    tax = 0;
+                    break;
+                case (salary > 500000 && salary <= 1000000):
+                    tax = salary * 0.10;
+                    break;
+                case (salary > 1000000 && salary <= 1500000):
+                    tax = salary * 0.20;
+                    break;
+                case (salary > 1500000):
+                    tax = salary * 0.30;
+                    break;
+                default:
+                    return "Invalid salary";
+            }
+            return tax;
+        }
+
+        function showTax() {
+            let result = findTax(800000);
+            document.getElementById("output3").innerText = "Tax: ₹" + result;
+        }
+
+        // 4. Digit Product
+        function sumOfDigitProducts(n1, n2) {
+            let sum = 0;
+            let s1 = n1.toString();
+            let s2 = n2.toString();
+
+            let maxLength = Math.max(s1.length, s2.length);
+            s1 = s1.padStart(maxLength, '0');
+            s2 = s2.padStart(maxLength, '0');
+
+            for (let i = 0; i < maxLength; i++) {
+                sum += parseInt(s1[i]) * parseInt(s2[i]);
+            }
+
+            return sum;
+        }
+
+        function showDigitProduct() {
+            let result = sumOfDigitProducts(6, 34);
+            document.getElementById("output4").innerText = "Result: " + result;
+        }
+
+        showEvenNumbers();
+        showCalculation();
+        showTax();
+        showDigitProduct();
+    </script>
+
+</body>
+</html>

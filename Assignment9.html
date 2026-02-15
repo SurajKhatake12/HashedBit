@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Assignment 9</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: #fff;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      color: #ff6f61;
+      margin-bottom: 12px;
+    }
+
+    .output {
+      background: #f9f9f9;
+      padding: 12px;
+      border-radius: 8px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      font-family: Consolas, monospace;
+    }
+
+  </style>
+</head>
+<body>
+
+<h1>JavaScript Assignment 9</h1>
+
+<div class="container" id="output"></div>
+
+<script>
+const outputDiv = document.getElementById("output");
+
+function createCard(title, data) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  let formattedData =
+    typeof data === "string"
+      ? data
+      : JSON.stringify(data, null, 2);
+
+  card.innerHTML = `
+    <h2>${title}</h2>
+    <div class="output">${formattedData}</div>
+  `;
+
+  outputDiv.appendChild(card);
+}
+
+/* Q1 */
+function variableScopes() {
+  var varVariable = "I am var";      
+  let letVariable = "I am let";      
+  const constVariable = "I am const";
+
+  return {
+    varVariable,
+    letVariable,
+    constVariable,
+    note: "var is function scoped; let & const are block scoped"
+  };
+}
+createCard("Q1 - Variable Scope", variableScopes());
+
+/* Q2 */
+const fruits = ["Apple", "Banana", "Mango", "Orange", "Grapes"];
+createCard("Q2 - Second Fruit", fruits[1]);
+
+/* Q3 */
+function modifyArray(arr, newElement) {
+  arr.push(newElement);
+  arr.pop();
+  return arr;
+}
+createCard("Q3 - Push & Pop", modifyArray([1,2,3], 4));
+
+/* Q4 */
+createCard("Q4 - Square Numbers", [1,2,3,4,5].map(num => num*num));
+
+/* Q5 */
+createCard("Q5 - Filter Odd Numbers", [1,2,3,4,5,6].filter(num => num % 2 !== 0));
+
+/* Q6 */
+const person = { name: "Suraj", age: 23, occupation: "Student" };
+createCard("Q6 - Person Greeting",
+  `Hello! My name is ${person.name}, I am ${person.age} years old and I am a ${person.occupation}.`
+);
+
+/* Q7 */
+createCard("Q7 - Rectangle Area", 5 * 10);
+
+/* Q8 */
+createCard("Q8 - Object Keys", Object.keys({a:1,b:2,c:3}));
+
+/* Q9 */
+createCard("Q9 - Merge Objects", Object.assign({}, {a:1,b:2},{b:3,c:4}));
+
+/* Q10 */
+createCard("Q10 - Sum Array", [1,2,3,4,5].reduce((total,num)=> total+num,0));
+
+</script>
+
+</body>
+</html>

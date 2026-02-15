@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Assignment 3</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      padding: 20px;
+      color: #333;
+    }
+
+    h1 {
+      text-align: center;
+      color: white;
+      margin-bottom: 30px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .card {
+      background: white;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    }
+
+    h2 {
+      color: #764ba2;
+      margin-bottom: 10px;
+    }
+
+    pre {
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 8px;
+      overflow-x: auto;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h1> JavaScript Assignment 3 </h1>
+
+<div class="container" id="output"></div>
+
+<script>
+
+const outputDiv = document.getElementById("output");
+
+function createCard(title, data) {
+  const card = document.createElement("div");
+  card.className = "card";
+
+  card.innerHTML = `
+    <h2>${title}</h2>
+    <pre>${JSON.stringify(data, null, 2)}</pre>
+  `;
+
+  outputDiv.appendChild(card);
+}
+
+/* Q1 */
+const states = ["Andhra Pradesh","Bihar","Odisha","Uttar Pradesh","Karnataka","Assam","Maharashtra","Tamil Nadu"];
+const filteredStates = states.filter(state => 
+  !['A','E','I','O','U'].includes(state[0].toUpperCase())
+);
+createCard("Q1 - States not starting with vowels", filteredStates);
+
+/* Q2 */
+let reversedWords = 'I love my India'.split(' ').reverse().join(' ');
+createCard("Q2 - Reverse Words", reversedWords);
+
+/* Q3 */
+let arr = 'INDIA'.split('');
+arr.splice(3, 0, 'O','N','E','S');
+createCard("Q3 - INDIA to INDONESIA", arr.join(''));
+
+/* Q4 */
+let text = "JavaScript is a powerful language";
+let vowels = "aeiouAEIOU";
+let vowelCount = 0, consonantCount = 0;
+for (let char of text) {
+  if (/[a-zA-Z]/.test(char)) {
+    vowels.includes(char) ? vowelCount++ : consonantCount++;
+  }
+}
+createCard("Q4 - Vowels & Consonants", {vowels: vowelCount, consonants: consonantCount});
+
+/* Q5 */
+function correctfn(string, wrong, correct) {
+  return string.replace(wrong, correct);
+}
+createCard("Q5 - Replace Word", correctfn("I love Indi", "Indi", "India"));
+
+/* Q6 */
+let inputArr = [1,2,3,9,10,7,5,4,3];
+createCard("Q6 - Numbers > 5", inputArr.filter(num => num > 5));
+
+/* Q7 */
+const students = [
+  { name: "Ram", scores: [80,70,60] },
+  { name: "Mohan", scores: [80,70,90] },
+  { name: "Sai", scores: [60,70,80] },
+  { name: "Hemang", scores: [90,90,80,80] }
+];
+
+const averages = students.map(student => {
+  const total = student.scores.reduce((sum, score) => sum + score, 0);
+  return { name: student.name, average: total / student.scores.length };
+});
+createCard("Q7 - Student Averages", averages);
+
+/* Q8 */
+function repeatedSum(num) {
+  while (num > 9) {
+    num = num.toString().split('').reduce((sum, digit) => sum + Number(digit), 0);
+  }
+  return num;
+}
+createCard("Q8 - Repeated Digit Sum (456)", repeatedSum(456));
+
+/* Q9 */
+function countWords(paragraph) {
+  return paragraph.trim().split(/\s+/).length;
+}
+createCard("Q9 - Word Count", countWords("JavaScript is very easy to learn and practice daily."));
+
+/* Q10 */
+function reverseString(str) {
+  return str.split('').reverse().join('');
+}
+createCard("Q10 - Reverse String", reverseString("Hello"));
+
+/* Q11 */
+const studentMarks = [
+  { name: "student1", subject1:44, subject2:56, subject3:87, subject4:97, subject5:37 },
+  { name: "student2", subject1:44, subject2:56, subject3:87, subject4:97, subject5:37 },
+  { name: "student3", subject1:44, subject2:56, subject3:87, subject4:97, subject5:37 }
+];
+
+const avgResult = studentMarks.map(student => {
+  return { 
+    name: student.name, 
+    average: student.subject1  
+  };
+});
+
+createCard("Q11 - Student Average from Objects", avgResult);
+
+
+</script>
+
+</body>
+</html>

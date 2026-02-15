@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Div</title>
+    <style>
+        #container {
+            border: 1px solid black;
+            padding: 50px;
+        }
+    </style>
+</head>
+<body>
+
+<div id="container"></div>
+
+<script>
+    // Write your code here
+    function createDiv(width, height, text) {
+        
+        const newDiv = document.createElement("div");
+        
+        newDiv.style.width = width + "px";
+        newDiv.style.height = height + "px";
+        
+        newDiv.style.border = "1px solid black";
+        newDiv.style.margin = "99px";
+        
+        newDiv.textContent = text;
+        
+        document.getElementById("container").appendChild(newDiv);
+    }
+
+    // Do not change this code
+    Window.createDiv = createDiv;
+
+     createDiv(300, 200, "Hello World");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Styling Tool</title>
+
+    <style>
+        .text-here {
+            font-size: 55px;
+            font-family: sans-serif;
+            color: black;
+            text-decoration: none;
+            font-style: normal;
+            font-weight: normal;
+            line-height: normal;
+            text-align: left;
+            letter-spacing: normal;
+            word-spacing: normal;
+        }
+
+        .stylebt {
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<!-- html code goes here -->
+<div class='text-here' id='text-container'>This is some example text</div>
+
+<br><br>
+
+<input type="text" id="colorbox" placeholder="Enter color name">
+<button id="colorchange">Change Colour</button>
+
+<br><br>
+
+<input type="range" id="fontsize" min="10" max="100" value="55">
+
+<br><br>
+
+<button id="italic" class="stylebt">Italics</button>
+<button id="underline" class="stylebt">Underline</button>
+<button id="bold" class="stylebt">Bold</button>
+
+<br><br>
+
+<select id="list">
+    <option value="serif">Serif</option>
+    <option value="sans-serif">Sans-Serif</option>
+    <option value="monospace">Monospace</option>
+    <option value="cursive">Cursive</option>
+    <option value="fantasy">Fantasy</option>
+</select>
+
+<br><br>
+
+<button id="getstyle">Get CSS</button>
+
+<br><br>
+<p id="css-props"></p>
+
+<script>
+    const text = document.getElementById("text-container");
+    const colorBtn = document.getElementById("colorchange");
+    const colorInput = document.getElementById("colorbox");
+    const fontSlider = document.getElementById("fontsize");
+    const italicBtn = document.getElementById("italic");
+    const underlineBtn = document.getElementById("underline");
+    const boldBtn = document.getElementById("bold");
+    const fontList = document.getElementById("list");
+    const getStyleBtn = document.getElementById("getstyle");
+    const cssProps = document.getElementById("css-props");
+
+    colorBtn.addEventListener("click", function() {
+        text.style.color = colorInput.value;
+    });
+
+
+    fontSlider.addEventListener("input", function() {
+        text.style.fontSize = fontSlider.value + "px";
+    });
+
+    italicBtn.addEventListener("click", function() {
+        text.style.fontStyle = 
+            text.style.fontStyle === "italic" ? "normal" : "italic";
+    });
+
+    underlineBtn.addEventListener("click", function() {
+        text.style.textDecoration = 
+            text.style.textDecoration === "underline" ? "none" : "underline";
+    });
+
+    boldBtn.addEventListener("click", function() {
+        text.style.fontWeight = 
+            text.style.fontWeight === "bold" ? "normal" : "bold";
+    });
+
+    fontList.addEventListener("change", function() {
+        text.style.fontFamily = fontList.value;
+    });
+
+    getStyleBtn.addEventListener("click", function() {
+        const styles = window.getComputedStyle(text);
+
+        cssProps.textContent =
+            "color: " + styles.color + "; " +
+            "font-size: " + styles.fontSize + "; " +
+            "font-family: " + styles.fontFamily + "; " +
+            "text-decoration: " + styles.textDecoration + "; " +
+            "font-style: " + styles.fontStyle + "; " +
+            "font-weight: " + styles.fontWeight + ";";
+    });
+</script>
+
+</body>
+</html>
